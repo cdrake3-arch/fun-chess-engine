@@ -1,3 +1,11 @@
+<script>
+  window.onerror = function(msg, url, line) {
+    document.body.innerHTML += '<p style="color:red;font-family:monospace;">Error: ' + msg + ' (Line ' + line + ')</p>';
+  };
+  window.onunhandledrejection = function(e) {
+    document.body.innerHTML += '<p style="color:red;font-family:monospace;">Promise Error: ' + e.reason + '</p>';
+  };
+</script>
 <!DOCTYPE html>
 <html lang="en">
 <head>
