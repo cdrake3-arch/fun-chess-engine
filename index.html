@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Chess Analyzer</title>
+  <link rel="stylesheet" href="https://unpkg.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="eval-bar-container">
+      <div id="eval-bar" class="eval-bar"></div>
+      <span id="eval-score">0.0</span>
+    </div>
+
+    <div id="board" style="width: 450px"></div>
+
+    <div class="controls">
+      <h2>Engine Analysis</h2>
+      <p><strong>Best Move:</strong> <span id="best-move">-</span></p>
+      <p><strong>Depth:</strong> <span id="depth">0</span></p>
+      
+      <div class="buttons">
+        <button id="flip-btn">Flip Board</button>
+        <button id="reset-btn">Reset</button>
+        <button id="undo-btn">Undo</button>
+      </div>
+
+      <div class="pgn-section">
+        <textarea id="pgn-input" placeholder="Paste FEN or PGN here..."></textarea>
+        <button id="load-btn">Load Position</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dependencies -->
+  <script src="https://jquery.com"></script>
+  <script src="https://unpkg.com"></script>
+  <script src="https://cloudflare.com"></script>
+  <script src="app.js"></script>
+</body>
+</html>
