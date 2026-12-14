@@ -1,3 +1,10 @@
+<script src="chess.min.js"></script>
+<script src="script.js"></script>
+<!-- 1. Load the chess.js library FIRST -->
+<script src="https://cloudflare.com"></script>
+
+<!-- 2. Load your own script SECOND -->
+<script src="script.js"></script>
 <script>
   window.onerror = function(msg, url, line) {
     document.body.innerHTML += '<p style="color:red;font-family:monospace;">Error: ' + msg + ' (Line ' + line + ')</p>';
