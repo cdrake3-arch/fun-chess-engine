@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Stockfish Analysis Board</title>
+  <link rel="stylesheet" href="https://unpkg.com">
+  <style>
+    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; margin-top: 30px; }
+    #board { width: 400px; margin-bottom: 20px; }
+    #eval { font-size: 1.2em; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div id="board"></div>
+  <div id="eval">Best Move: Calculating...</div>
+
+  <script src="https://jquery.com"></script>
+  <script src="https://unpkg.com"></script>
+  <script src="https://cloudflare.com"></script>
+
+  <script>
+    const game = new Chess();
+    // Load Stockfish from a CDN via a Web Worker blob to avoid cross-origin blocks
+    const stockfishUrl = 'https://cloudflare.com';
+    const blob = new Blob([`importScripts('${stockfishUrl}');`], { type: 'application/javascript' });
+    const stockfish = new Worker(URL.createObjectURL(blob));
+
+    function analyzePosition() {
+      document.getElementById('eval').innerText = "Thinking...";
+      stockfish.postMessage('position fen ' + game.fen());
+      stockfish.postMessage('go depth 15');
+    }
+
+    stockfish.onmessage = function(event) {
+      if (event.data.startsWith('bestmove')) {
+        const bestMove = event.data.split(' ')[1];
+        document.getElementById('eval').innerText = 'Best Move: ' + bestMove;
+      }
+    };
+
+    const board = Chessboard('board', {
+      draggable: true,
+      position: 'start',
+      onDrop: (source, target) => {
+        const move = game.move({ from: source, to: target, promotion: 'q' });
+        if (move === null) return 'snapback'; // Illegal move
+        analyzePosition();
+      }
+    });
+
+    analyzePosition(); // Analyze starting position
+  </script>
+</body>
+</html>
